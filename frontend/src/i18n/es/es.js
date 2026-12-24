@@ -5,6 +5,12 @@ export default {
     save: "Guardar cambios",
   },
 
+  // Opciones del menú lateral
+  options: {
+    changeLanguage: "Cambiar a inglés",
+    repository: "Ver el código en GitHub",
+  },
+
   // Login
   login: {
     username: "Usuario",

@@ -5,6 +5,12 @@ export default {
     save: "Save changes",
   },
 
+  // Side menu options
+  options: {
+    changeLanguage: "Switch to Spanish",
+    repository: "View the code on GitHub",
+  },
+
   // Login
   login: {
     username: "Username",

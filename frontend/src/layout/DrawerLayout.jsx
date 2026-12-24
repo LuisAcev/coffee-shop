@@ -22,6 +22,7 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { logout } from '../store/auth/authSlice';
+import { MenuOptions } from '../components/MenuOptions';
 import { ProductTable } from '../components/ProductTable';
 import { SaleForm } from '../components/SaleForm';
 
@@ -202,6 +203,8 @@ export const DrawerLayout = () => {
             </ListItem>
           ))}
         </List>
+        <Divider />
+        <MenuOptions open={open} />
       </Drawer>
       <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: 3 }}>
         <DrawerHeader />
