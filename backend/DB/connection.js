@@ -15,13 +15,19 @@ const dbConfig = {
   },
 };
 
+// Pool de conexiones
+let pool;
+
 export const dbConnection = async () => {
   try {
-    await sql.connect(dbConfig);
-    console.log( "SQL Server- Connected");
+    pool = await sql.connect(dbConfig);
+    console.log("SQL Server - Conectado");
   } catch (err) {
-    console.error("Connection ERROR: ", err);
+    console.error("Error de conexión:", err);
+    throw err;
   }
 };
+
+export const getPool = () => pool;
 
 export { sql };
