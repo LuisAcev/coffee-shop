@@ -1,5 +1,15 @@
 import { useState } from "react";
-import { Alert, Box, Button, Paper, TextField } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  IconButton,
+  InputAdornment,
+  Paper,
+  TextField,
+} from "@mui/material";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 import { useLoginMutation } from "../store/auth/authEndPoint";
@@ -10,6 +20,7 @@ export const Login = () => {
   const dispatch = useDispatch();
   const [login, { isLoading, error }] = useLoginMutation();
   const [form, setForm] = useState({ username: "", password: "" });
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = ({ target }) =>
     setForm({ ...form, [target.name]: target.value });
@@ -60,12 +71,29 @@ export const Login = () => {
         />
         <TextField
           name="password"
-          type="password"
+          type={showPassword ? "text" : "password"}
           label={t("login.password")}
           value={form.password}
           onChange={handleChange}
           autoComplete="current-password"
           required
+          slotProps={{
+            input: {
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton
+                    edge="end"
+                    aria-label={t(
+                      showPassword ? "login.hidePassword" : "login.showPassword",
+                    )}
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ?  <VisibilityIcon /> : <VisibilityOffIcon /> }
+                  </IconButton>
+                </InputAdornment>
+              ),
+            },
+          }}
         />
         {error && (
           <Alert severity="error">

@@ -15,6 +15,8 @@ export default {
   login: {
     username: "Usuario",
     password: "Contraseña",
+    showPassword: "Mostrar contraseña",
+    hidePassword: "Ocultar contraseña",
     submit: "Entrar",
     invalid: "Usuario o contraseña incorrectos",
     error: "No se pudo iniciar sesión. Intenta de nuevo",
