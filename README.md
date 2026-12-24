@@ -144,7 +144,7 @@ docker cp backend/DB/consultas.sql db-sqlserver-bocatos:/tmp/consultas.sql
 docker exec db-sqlserver-bocatos bash -c '/opt/mssql-tools18/bin/sqlcmd -C -f 65001 -W -S localhost -U sa -P $MSSQL_SA_PASSWORD -i /tmp/consultas.sql'
 ```
 
-## Consideraciones
+## Observacioness
 
 - **Ventas:** el descuento de stock y el registro se hacen en una transacción. Si no hay stock suficiente, la API responde 409 y no se registra nada, aunque lleguen varias ventas a la vez.
 - **Eliminar productos:** un producto con ventas registradas no se puede eliminar.
