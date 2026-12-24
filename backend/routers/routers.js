@@ -1,7 +1,13 @@
-// import { Router } from "express";
-// import { assetsController } from "../controllers/assetsController.js";
+import { Router } from "express";
+import { getProducts } from "../controllers/productsController.js";
+
 // import { jwtValidationAssets } from "../middleware/jwt-validation.js";
 
-// export const getAssets = Router();
+export const router = Router();
 
-// getAssets.get("/:charts/:asset/:time",jwtValidationAssets,assetsController)
+//router.get("/",jwtValidationAssets,assetsController)
+router.get("/", getProducts);
+// router.get("/:id", getProductById);
+// router.post("/", createProduct);
+// router.put("/:id", updateProduct);
+// router.delete("/:id", deleteProduct);
