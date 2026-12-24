@@ -1,4 +1,10 @@
 export default {
+  common: {
+    loading: "Loading...",
+    cancel: "Cancel",
+    save: "Save changes",
+  },
+
   // Login
   login: {
     username: "Username",
@@ -34,5 +40,28 @@ export default {
     stock: "Stock",
     createdAt: "Creation date",
     loadError: "Error loading products",
+    actions: "Actions",
+    add: "Add product",
+    added: "Product added successfully",
+    addError: "Could not add the product",
+    edit: "Edit product",
+    editConfirm: "Do you really want to edit the product {{name}}?",
+    editError: "Could not edit the product",
+    duplicateReference: "Another product already has that reference",
+    delete: "Delete product",
+    deleteConfirm: "Do you want to delete the product {{name}}?",
+    deleteError: "Could not delete the product",
+    deleteHasSales: "Cannot delete: the product has registered sales",
+  },
+
+  // Sales
+  sales: {
+    price: "Price",
+    quantity: "Quantity",
+    accept: "Accept",
+    added: "Sale registered successfully",
+    outOfStock: "The sale is not possible: the product is out of stock",
+    notEnoughStock: "The sale is not possible: only {{stock}} in stock",
+    addError: "Could not register the sale",
   },
 };

@@ -23,6 +23,7 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { logout } from '../store/auth/authSlice';
 import { ProductTable } from '../components/ProductTable';
+import { SaleForm } from '../components/SaleForm';
 
 const drawerWidth = 240;
 
@@ -205,6 +206,7 @@ export const DrawerLayout = () => {
       <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: 3 }}>
         <DrawerHeader />
         {section === 'products' && <ProductTable />}
+        {section === 'sales' && <SaleForm />}
       </Box>
     </Box>
   );

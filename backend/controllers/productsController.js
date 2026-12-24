@@ -129,6 +129,14 @@ export const updateProduct = async (req, res = response) => {
     });
   } catch (err) {
     console.error(err);
+
+    // Referencia repetida
+    if (err.number === 2627 || err.number === 2601) {
+      return res.status(409).json({
+        message: "Ya existe un producto con esa referencia",
+      });
+    }
+
     res.status(500).json({
       message: `Error: ${err}`,
     });
