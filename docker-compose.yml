@@ -8,8 +8,58 @@ services:
     ports:
       - "1433:1433"
     volumes:
-      # Persistencia de los datos aunque se elimine el contenedor 
+      # Conserva los datos aunque se elimine el contenedor
       - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", '/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # Crea la base con db.sql solo si no existe, y termina
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      SQLCMDPASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./backend/DB/db.sql:/db.sql:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        sql="/opt/mssql-tools18/bin/sqlcmd -C -b -f 65001 -S sqlserver -U sa"
+        if $$sql -Q "IF DB_ID('bocatos_db') IS NULL THROW 50000, 'no existe', 1"; then
+          echo "La base ya existe, no se modifica"
+        else
+          $$sql -i /db.sql
+        fi
+
+  backend:
+    build: ./backend
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      PORT: 3000
+      DB_USER: sa
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: bocatos_db
+      DB_HOST: sqlserver
+      DB_PORT: 1433
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
     restart: unless-stopped
 
 volumes:

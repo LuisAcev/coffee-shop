@@ -8,67 +8,47 @@ Aplicación web para gestionar el inventario de una cafetería: crear, listar, e
 |---|---|
 | Frontend | React 19, Vite, Material UI, Redux Toolkit (RTK Query), i18next |
 | Backend | Node.js, Express 5, JWT (`jsonwebtoken`), `bcryptjs` |
-| Base de datos | SQL Server 2022 en Docker |
+| Base de datos | SQL Server 2022 |
+| Contenedores | Docker Compose: base de datos, backend y frontend (nginx) |
 
-## Requisitos
+## Instalación con Docker
 
-- Docker Desktop
-- Node.js 22 o superior
-- Puertos libres: 1433 (SQL Server), 3000 (backend) y 5173 (frontend)
+Solo necesitas Docker Desktop, con los puertos 1433, 3000 y 5173 libres. Desde la raíz del proyecto, en PowerShell:
 
-## Instalación
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --build
+```
 
-Los comandos son para PowerShell y se ejecutan desde la raíz del proyecto.
+La primera vez tarda unos minutos. La base de datos se crea sola, con 22 productos y 7 ventas de ejemplo.
 
-### 1. Variables de entorno
+Abre <http://localhost:5173> y entra con el usuario de prueba:
+
+- **Usuario:** `admin`
+- **Contraseña:** `Bocatos123+`
+
+El archivo `.env.example` funciona tal cual para probar. Si quieres otra clave de base de datos, cámbiala en `.env` **antes** del primer arranque.
+
+Para detener todo: `docker compose down`. Los datos se conservan; `docker compose down -v` los borra.
+
+## Desarrollo local
+
+Requiere también Node.js 22 o superior. La base sigue en Docker, y el backend y el frontend se ejecutan con npm:
 
 ```powershell
 Copy-Item .env.example .env
 Copy-Item backend/.env.example backend/.env
 Copy-Item frontend/.env.example frontend/.env
+docker compose up -d db-init
 ```
 
-Edita los archivos creados:
-
-- `.env`: `DB_PASSWORD` es la clave que tendrá el usuario `sa` de SQL Server.
-- `backend/.env`: pon la **misma** clave en `DB_PASSWORD` y un texto largo y aleatorio en `JWT_SECRET`.
-- `frontend/.env`: no hace falta cambiarlo.
-
-### 2. Base de datos
-
-```powershell
-docker compose up -d
-```
-
-Espera unos 30 segundos a que SQL Server termine de arrancar y crea la base con **una** de estas opciones.
-
-**Opción A: script.** Crea las tablas, el usuario de prueba y 22 productos, sin ventas.
-
-```powershell
-docker cp backend/DB/db.sql db-sqlserver-bocatos:/tmp/db.sql
-docker exec db-sqlserver-bocatos bash -c '/opt/mssql-tools18/bin/sqlcmd -C -f 65001 -S localhost -U sa -P $MSSQL_SA_PASSWORD -i /tmp/db.sql'
-```
-
-**Opción B: copia de seguridad.** Restaura la base con productos y ventas de ejemplo.
-
-```powershell
-docker cp backend/DB/bocatos_db.bak db-sqlserver-bocatos:/var/opt/mssql/data/bocatos_db.bak
-docker exec -u root db-sqlserver-bocatos chown mssql /var/opt/mssql/data/bocatos_db.bak
-docker cp backend/DB/restaurar.sql db-sqlserver-bocatos:/tmp/restaurar.sql
-docker exec db-sqlserver-bocatos bash -c '/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P $MSSQL_SA_PASSWORD -i /tmp/restaurar.sql'
-```
-
-### 3. Backend
+En `backend/.env`, pon en `DB_PASSWORD` la misma clave que en `.env`. Después, en dos terminales:
 
 ```powershell
 cd backend
 npm install
-npm start
+npm run dev
 ```
-
-### 4. Frontend
-
-En otra terminal, desde la raíz:
 
 ```powershell
 cd frontend
@@ -76,10 +56,19 @@ npm install
 npm run dev
 ```
 
-Abre <http://localhost:5173> y entra con el usuario de prueba:
+## Copia de la base de datos
 
-- **Usuario:** `admin`
-- **Contraseña:** `Bocatos123+`
+- [`backend/DB/db.sql`](backend/DB/db.sql): script con las tablas y los datos. Es el que usa Docker.
+- [`backend/DB/bocatos_db.bak`](backend/DB/bocatos_db.bak): copia de seguridad de SQL Server.
+
+No hace falta restaurar la copia para usar la aplicación. Si quieres hacerlo, ten en cuenta que **reemplaza los datos actuales**:
+
+```powershell
+docker cp backend/DB/bocatos_db.bak db-sqlserver-bocatos:/var/opt/mssql/data/bocatos_db.bak
+docker exec -u root db-sqlserver-bocatos chown mssql /var/opt/mssql/data/bocatos_db.bak
+docker cp backend/DB/restaurar.sql db-sqlserver-bocatos:/tmp/restaurar.sql
+docker exec db-sqlserver-bocatos bash -c '/opt/mssql-tools18/bin/sqlcmd -C -f 65001 -S localhost -U sa -P $MSSQL_SA_PASSWORD -i /tmp/restaurar.sql'
+```
 
 ## API
 
@@ -147,8 +136,6 @@ JOIN Products p ON p.Id = s.ProductId
 GROUP BY p.Id, p.Name, p.Reference
 ORDER BY SUM(s.Quantity) DESC;
 ```
-
-La segunda no devuelve filas hasta que haya al menos una venta.
 
 Para ejecutarlas:
 
