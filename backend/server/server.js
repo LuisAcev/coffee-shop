@@ -21,18 +21,12 @@ export class Server {
   }
 
   middleware() {
-    //     this.app.use((req, res, next) => {
-    //       res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
-    //       res.setHeader("Cross-Origin-Embedder-Policy", "require-corp"); // Solo si es necesario
-    //       next();
-    //     });
-    //     //CORS para proteger las rutas
-
-    //     // this.app.use(cors({
-    //     //   origin: 'http://localhost:3000',
-    //     //   credentials: true
-    //     // }));
-    //     this.app.use(cors());
+    // CORS: solo el front puede consumir la API desde el navegador
+    this.app.use(
+      cors({
+        origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+      }),
+    );
     this.app.use(express.json());
   }
   dataBaseConecction() {

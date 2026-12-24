@@ -6,8 +6,8 @@ import { createProduct, deleteProduct, getProductById, getProducts, updateProduc
 export const router = Router();
 
 //router.get("/",jwtValidationAssets,assetsController)
-router.get("/", getProducts);
-router.get("/:id", getProductById);
-router.post("/", createProduct);
-router.put("/:id", updateProduct);
-router.delete("/:id", deleteProduct);  
+router.get("/productos", getProducts);
+router.get("/productos/:id", getProductById);
+router.post("/productos", createProduct);
+router.put("/productos:id", updateProduct);
+router.delete("/productos:id", deleteProduct);  
