@@ -1,12 +1,7 @@
-import { Box } from "@mui/material";
-import { ProductTable } from "./components/ProductTable";
+import { DrawerLayout } from "./layout/DrawerLayout";
 
 function App() {
-  return (
-    <Box sx={{ p: 3 }}>
-      <ProductTable />
-    </Box>
-  );
+  return <DrawerLayout />;
 }
 
 export default App;

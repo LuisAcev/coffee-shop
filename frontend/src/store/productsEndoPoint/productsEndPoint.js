@@ -5,43 +5,55 @@ const URL_BASE = import.meta.env.VITE_API_URL_BASE;
 export const productsApi = createApi({
   reducerPath: "productsApi",
   baseQuery: fetchBaseQuery({ baseUrl: URL_BASE }),
+  tagTypes: ["Products"],
   endpoints: (builder) => ({
-    // ✅ 1. Obtener lista de productos
+    // 1. Obtener lista de productos
     getProducts: builder.query({
       query: () => "/productos",
+      providesTags: ["Products"],
     }),
 
-    // ✅ 2. Buscar un producto por su ID
-    getProductsById: builder.query({
-      query: (folder) => `/stats/${folder}`,
-      transformResponse: (data, meta, folder) => ({
-        folder,
-        folderDisplay: slugToTitle(folder),
-        hasAccess: true,
-        ...data.stats,
-      }),
+    // 2. Buscar un producto por su ID
+    getProductById: builder.query({
+      query: (id) => `/productos/${id}`,
+      providesTags: ["Products"],
     }),
 
-    // // ✅ 3.Actualizar un producto
-    uploadProducts: builder.mutation({
-      query: ({ clientFolder, formData }) => ({
-        url: `/upload/${clientFolder}`,
+    // 3. Crear un producto
+    createProduct: builder.mutation({
+      query: (product) => ({
+        url: "/productos",
         method: "POST",
-        body: formData,
+        body: product,
       }),
-      invalidatesTags: ["Invoices"],
+      invalidatesTags: ["Products"],
     }),
 
-    // // ✅ 4. Borrar un producto
-    deleteProducts: builder.mutation({
+    // 4. Actualizar un producto
+    updateProduct: builder.mutation({
+      query: ({ id, ...product }) => ({
+        url: `/productos/${id}`,
+        method: "PUT",
+        body: product,
+      }),
+      invalidatesTags: ["Products"],
+    }),
+
+    // 5. Borrar un producto
+    deleteProduct: builder.mutation({
       query: (id) => ({
-        url: `/delete/${id}`,
+        url: `/productos/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Invoices"],
+      invalidatesTags: ["Products"],
     }),
   }),
-  tagTypes: ["Invoices"],
 });
 
-export const { useGetProductsQuery } = productsApi;
+export const {
+  useGetProductsQuery,
+  useGetProductByIdQuery,
+  useCreateProductMutation,
+  useUpdateProductMutation,
+  useDeleteProductMutation,
+} = productsApi;
