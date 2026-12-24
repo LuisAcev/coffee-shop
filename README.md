@@ -13,23 +13,23 @@ Aplicación web para gestionar el inventario de una cafetería: crear, listar, e
 
 ## Instalación con Docker
 
-Solo necesitas Docker Desktop, con los puertos 1433, 3000 y 5173 libres. Desde la raíz del proyecto, en PowerShell:
+Docker Desktop, con los puertos 1433, 3000 y 5173 libres. Desde la raíz del proyecto, en PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 docker compose up -d --build
 ```
 
-La primera vez tarda unos minutos. La base de datos se crea sola, con 22 productos y 7 ventas de ejemplo.
+Base de datos con 22 productos y 7 ventas de ejemplo.
 
-Abre <http://localhost:5173> y entra con el usuario de prueba:
+Abrir <http://localhost:5173> y entra con el usuario de prueba:
 
 - **Usuario:** `admin`
 - **Contraseña:** `Bocatos123+`
 
-El archivo `.env.example` funciona tal cual para probar. Si quieres otra clave de base de datos, cámbiala en `.env` **antes** del primer arranque.
+El archivo `.env.example` funciona tal cual para probar. Si se quiere otra clave de base de datos, cámbiar en `.env` **antes** del primer arranque.
 
-Para detener todo: `docker compose down`. Los datos se conservan; `docker compose down -v` los borra.
+Detener todo: `docker compose down`. Los datos se conservan; `docker compose down -v` los borra.
 
 ## Desarrollo local
 
