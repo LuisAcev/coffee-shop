@@ -3,6 +3,7 @@ import { createProduct, deleteProduct, getProductById, getProducts, updateProduc
 import { createSale, getSales } from "../controllers/salesController.js";
 import { login } from "../controllers/authController.js";
 import { validateJWT } from "../middleware/validateJWT.js";
+import { validateId, validateProduct } from "../middleware/validateProduct.js";
 
 export const router = Router();
 
@@ -12,10 +13,10 @@ router.post("/auth/login", login);
 // Protegidas: todo lo que empieza por /productos exige token
 router.use("/productos", validateJWT);
 router.get("/productos", getProducts);
-router.get("/productos/:id", getProductById);
-router.post("/productos", createProduct);
-router.put("/productos/:id", updateProduct);
-router.delete("/productos/:id", deleteProduct);
+router.get("/productos/:id", validateId, getProductById);
+router.post("/productos", validateProduct, createProduct);
+router.put("/productos/:id", validateId, validateProduct, updateProduct);
+router.delete("/productos/:id", validateId, deleteProduct);
 
 router.use("/ventas", validateJWT);
 router.get("/ventas", getSales);

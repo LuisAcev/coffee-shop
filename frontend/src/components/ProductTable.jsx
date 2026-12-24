@@ -4,7 +4,7 @@ import { enUS, esES } from "@mui/x-data-grid/locales";
 import { useTranslation } from "react-i18next";
 import { useGetProductsQuery } from "../store/productsEndoPoint/productsEndPoint";
 import { AddProduct } from "./AddProduct";
-import { DeleteButton } from "./DeleteButtom";
+import { DeleteButton } from "./DeleteButton";
 import { EditButton } from "./EditButton";
 import { Loading } from "./Loading";
 

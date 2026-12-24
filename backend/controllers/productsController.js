@@ -12,7 +12,7 @@ export const getProducts = async (req, res = response) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({
-      message: `Error: ${err}`,
+      message: "Error interno del servidor",
     });
   }
 };
@@ -22,14 +22,10 @@ export const getProductById = async (req, res = response) => {
   try {
     const { id } = req.params;
 
-    const result = await sql
-      .connect()
-      .then((pool) =>
-        pool
-          .request()
-          .input("id", sql.Int, Number(id))
-          .query("SELECT * FROM Products WHERE Id = @id"),
-      );
+    const result = await getPool()
+      .request()
+      .input("id", sql.Int, Number(id))
+      .query("SELECT * FROM Products WHERE Id = @id");
 
     if (result.recordset.length === 0) {
       return res.status(404).json({
@@ -41,7 +37,7 @@ export const getProductById = async (req, res = response) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({
-      message: `Error: ${err}`,
+      message: "Error interno del servidor",
     });
   }
 };
@@ -138,7 +134,7 @@ export const updateProduct = async (req, res = response) => {
     }
 
     res.status(500).json({
-      message: `Error: ${err}`,
+      message: "Error interno del servidor",
     });
   }
 };
