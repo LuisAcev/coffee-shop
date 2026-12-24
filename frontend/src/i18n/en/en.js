@@ -1,4 +1,14 @@
 export default {
+  // Login
+  login: {
+    username: "Username",
+    password: "Password",
+    submit: "Sign in",
+    invalid: "Incorrect username or password",
+    error: "Could not sign in. Please try again",
+    logout: "Sign out",
+  },
+
   // Side menu
   navigation: {
     products: "Products",

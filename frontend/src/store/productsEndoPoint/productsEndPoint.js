@@ -1,10 +1,9 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-
-const URL_BASE = import.meta.env.VITE_API_URL_BASE;
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "../baseQuery";
 
 export const productsApi = createApi({
   reducerPath: "productsApi",
-  baseQuery: fetchBaseQuery({ baseUrl: URL_BASE }),
+  baseQuery,
   tagTypes: ["Products"],
   endpoints: (builder) => ({
     // 1. Obtener lista de productos

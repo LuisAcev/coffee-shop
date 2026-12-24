@@ -5,7 +5,7 @@ import MuiDrawer from '@mui/material/Drawer';
 import MuiAppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import List from '@mui/material/List';
-import CssBaseline from '@mui/material/CssBaseline';
+import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
@@ -18,7 +18,10 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import CategoryIcon from '@mui/icons-material/Category';
 import PointOfSaleIcon from '@mui/icons-material/PointOfSale';
+import LogoutIcon from '@mui/icons-material/Logout';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { logout } from '../store/auth/authSlice';
 import { ProductTable } from '../components/ProductTable';
 
 const drawerWidth = 240;
@@ -110,6 +113,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 export const DrawerLayout = () => {
   const theme = useTheme();
   const { t } = useTranslation();
+  const dispatch = useDispatch();
   const [section, setSection] = React.useState('products');
   const [open, setOpen] = React.useState(true);
 
@@ -123,7 +127,6 @@ export const DrawerLayout = () => {
 
   return (
     <Box sx={{ display: 'flex' }}>
-      <CssBaseline />
       <AppBar position="fixed" color="secondary" open={open}>
         <Toolbar>
           <IconButton
@@ -143,6 +146,14 @@ export const DrawerLayout = () => {
           <Typography variant="h6" noWrap component="div">
             {t(`titles.${section}`)}
           </Typography>
+          <Button
+            color="inherit"
+            startIcon={<LogoutIcon />}
+            onClick={() => dispatch(logout())}
+            sx={{ ml: 'auto' }}
+          >
+            {t('login.logout')}
+          </Button>
         </Toolbar>
       </AppBar>
       <Drawer variant="permanent" open={open}>

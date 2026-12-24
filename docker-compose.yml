@@ -7,4 +7,10 @@ services:
       MSSQL_SA_PASSWORD: ${DB_PASSWORD}
     ports:
       - "1433:1433"
+    volumes:
+      # Persistencia de los datos aunque se elimine el contenedor 
+      - sqlserver_data:/var/opt/mssql
     restart: unless-stopped
+
+volumes:
+  sqlserver_data:

@@ -1,11 +1,15 @@
 import { Router } from "express";
 import { createProduct, deleteProduct, getProductById, getProducts, updateProduct } from "../controllers/productsController.js";
-
-// import { jwtValidationAssets } from "../middleware/jwt-validation.js";
+import { login } from "../controllers/authController.js";
+import { validateJWT } from "../middleware/validateJWT.js";
 
 export const router = Router();
 
-//router.get("/",jwtValidationAssets,assetsController)
+// Pública
+router.post("/auth/login", login);
+
+// Protegidas: todo lo que empieza por /productos exige token
+router.use("/productos", validateJWT);
 router.get("/productos", getProducts);
 router.get("/productos/:id", getProductById);
 router.post("/productos", createProduct);

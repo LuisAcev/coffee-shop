@@ -8,6 +8,10 @@ dotenv.config();
 
 export class Server {
   constructor() {
+    if (!process.env.JWT_SECRET) {
+      throw new Error("Falta JWT_SECRET en el archivo .env");
+    }
+
     this.app = express();
     this.port = process.env.PORT;
     this.baseURL = "/bocatos";
